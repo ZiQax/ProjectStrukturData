@@ -78,11 +78,20 @@
 .row-actions .icon-button { width: 26px; height: 27px; flex-basis: 26px; font-size: 14px; }
 .danger-action:hover { background: var(--critical-bg); color: var(--critical); }
 
-.sensor-editor { scroll-margin-top: 14px; margin: 0 0 17px; padding: 19px; box-shadow: var(--shadow); }
+.sensor-editor { margin: 0; padding: 22px; }
 .editor-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .editor-heading .eyebrow { margin-bottom: 5px; }
 .editor-heading h3 { margin: 0; font: 700 16px "Poppins", sans-serif; letter-spacing: -.03em; }
 .editor-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 17px; }
+
+.modal-dialog { width: min(720px, calc(100vw - 28px)); max-height: min(90vh, 760px); overflow: auto; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); opacity: 0; transform: translateY(8px) scale(.99); transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
+.modal-dialog[open] { opacity: 1; transform: translateY(0) scale(1); }
+.modal-dialog::backdrop { background: oklch(0.2 0.025 156 / .38); opacity: 0; transition: opacity 180ms var(--ease-out); }
+.modal-dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  .modal-dialog[open] { opacity: 0; transform: translateY(8px) scale(.99); }
+  .modal-dialog[open]::backdrop { opacity: 0; }
+}
 
 .alerts-column { position: sticky; top: 22px; min-width: 0; padding: 0 0 0 22px; border-left: 1px solid var(--line); }
 .alerts-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-height: 55px; }

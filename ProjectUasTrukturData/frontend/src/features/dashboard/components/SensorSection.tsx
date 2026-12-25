@@ -1,7 +1,4 @@
-import { FormEventHandler } from "react";
 import { Sensor } from "../../../api";
-import { SensorDraft } from "../types";
-import { SensorEditor } from "./SensorEditor";
 import { SensorTable } from "./SensorTable";
 
 type SensorSectionProps = {
@@ -9,15 +6,9 @@ type SensorSectionProps = {
   sensorCount: number;
   query: string;
   sortBy: string;
-  draft: SensorDraft;
-  editing: string | null;
-  formOpen: boolean;
   busy: boolean;
   onQueryChange: (query: string) => void;
   onSortChange: (sortBy: string) => void;
-  onDraftChange: (key: keyof SensorDraft, value: string) => void;
-  onFormSubmit: FormEventHandler<HTMLFormElement>;
-  onFormClose: () => void;
   onCreate: () => void;
   onSeedDemo: () => void;
   onEdit: (sensor: Sensor) => void;
@@ -29,15 +20,9 @@ export function SensorSection({
   sensorCount,
   query,
   sortBy,
-  draft,
-  editing,
-  formOpen,
   busy,
   onQueryChange,
   onSortChange,
-  onDraftChange,
-  onFormSubmit,
-  onFormClose,
   onCreate,
   onSeedDemo,
   onEdit,
@@ -67,17 +52,6 @@ export function SensorSection({
           </label>
         </div>
       </div>
-
-      {formOpen && (
-        <SensorEditor
-          draft={draft}
-          editing={editing}
-          busy={busy}
-          onClose={onFormClose}
-          onChange={onDraftChange}
-          onSubmit={onFormSubmit}
-        />
-      )}
 
       <SensorTable
         sensors={sensors}

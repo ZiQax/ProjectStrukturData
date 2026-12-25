@@ -1,10 +1,12 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { api, Alert, ApiError, DashboardData, Sensor, User } from "../../api";
 import { SensorDraft, emptyDraft } from "./types";
+import { Modal } from "../../components/ui/Modal";
 import { AlertQueue } from "./components/AlertQueue";
 import { DashboardHeader } from "./components/DashboardHeader";
 import { FeedbackBanner } from "./components/FeedbackBanner";
 import { PageFooter } from "./components/PageFooter";
+import { SensorEditor } from "./components/SensorEditor";
 import { SensorSection } from "./components/SensorSection";
 import { Sidebar } from "./components/Sidebar";
 import { StatusSummary } from "./components/StatusSummary";
@@ -83,7 +85,6 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
     setDraft(emptyDraft);
     setError("");
     setFormOpen(true);
-    document.getElementById("sensor-editor")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function startEdit(sensor: Sensor) {
@@ -100,7 +101,6 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
     });
     setError("");
     setFormOpen(true);
-    window.setTimeout(() => document.getElementById("sensor-editor")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
   }
 
   async function saveSensor(event: FormEvent<HTMLFormElement>) {
@@ -205,15 +205,9 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
             sensorCount={dashboard?.sensor_count ?? 0}
             query={query}
             sortBy={sortBy}
-            draft={draft}
-            editing={editing}
-            formOpen={formOpen}
             busy={busy}
             onQueryChange={setQuery}
             onSortChange={setSortBy}
-            onDraftChange={updateDraft}
-            onFormSubmit={saveSensor}
-            onFormClose={() => setFormOpen(false)}
             onCreate={startCreate}
             onSeedDemo={() => void seedDemo()}
             onEdit={startEdit}
@@ -223,6 +217,20 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
         </section>
         <PageFooter />
       </main>
+      <Modal
+        open={formOpen}
+        labelledBy="sensor-editor-title"
+        onClose={() => setFormOpen(false)}
+      >
+        <SensorEditor
+          draft={draft}
+          editing={editing}
+          busy={busy}
+          onClose={() => setFormOpen(false)}
+          onChange={updateDraft}
+          onSubmit={saveSensor}
+        />
+      </Modal>
     </div>
   );
 }

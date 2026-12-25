@@ -14,11 +14,11 @@ type SensorEditorProps = {
 
 export function SensorEditor({ draft, editing, busy, onClose, onChange, onSubmit }: SensorEditorProps) {
   return (
-    <form className="card sensor-editor" id="sensor-editor" onSubmit={onSubmit}>
+    <form className="sensor-editor" id="sensor-editor" onSubmit={onSubmit}>
       <div className="editor-heading">
         <div>
           <p className="eyebrow">{editing ? "UBAH DATA" : "SENSOR BARU"}</p>
-          <h3>{editing ? "Perbarui sensor" : "Tambahkan sensor lahan"}</h3>
+          <h3 id="sensor-editor-title">{editing ? "Perbarui sensor" : "Tambahkan sensor lahan"}</h3>
         </div>
         <IconButton type="button" aria-label="Tutup formulir" onClick={onClose}>×</IconButton>
       </div>

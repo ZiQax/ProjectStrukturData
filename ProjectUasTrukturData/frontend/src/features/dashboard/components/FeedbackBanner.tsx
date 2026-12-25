@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { IconButton } from "../../../components/ui/IconButton";
 
 type FeedbackBannerProps = {
@@ -7,6 +8,19 @@ type FeedbackBannerProps = {
 };
 
 export function FeedbackBanner({ error, notice, onDismiss }: FeedbackBannerProps) {
+  const dismissRef = useRef(onDismiss);
+
+  useEffect(() => {
+    dismissRef.current = onDismiss;
+  }, [onDismiss]);
+
+  useEffect(() => {
+    if (!notice || error) return;
+
+    const timer = window.setTimeout(() => dismissRef.current(), 5000);
+    return () => window.clearTimeout(timer);
+  }, [error, notice]);
+
   if (!error && !notice) return null;
 
   return (

@@ -54,9 +54,9 @@ Open `http://127.0.0.1:5173`, create an account with a password of at least 12 c
 
 ### Frontend structure
 
-- `frontend\src\components\ui`: reusable buttons, cards, status tags, and brand mark
+- `frontend\src\components\ui`: reusable buttons, cards, status tags, modal dialog, and brand mark
 - `frontend\src\features\auth`: sign-in and registration screen
-- `frontend\src\features\dashboard`: dashboard state and sensor, alert, and summary components
+- `frontend\src\features\dashboard`: dashboard state, section navigation, sensor editor dialog, feedback alerts, and summary components
 - `frontend\src\styles`: design tokens, shared components, page layouts, responsive rules, and motion
 - `frontend\src\utils`: shared formatting helpers
 
